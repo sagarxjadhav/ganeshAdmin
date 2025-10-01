@@ -1,40 +1,49 @@
+
 @import 'tailwindcss';
-@import 'tw-animate-css';
 @import './theme.css';
 
 @custom-variant dark (&:is(.dark *));
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
-  }
-  html {
-    @apply overflow-x-hidden;
-  }
-  body {
-    @apply bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full;
-  }
+/* Base styles */
+* {
+  border-color: var(--border);
+  outline-color: rgb(from var(--ring) r g b / 0.5);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
 
-  /* Override Radix scroll locking for sticky headers */
-  body[data-scroll-locked] {
-    overflow: unset !important;
-  }
+html {
+  overflow-x: hidden;
+}
 
-  /* Cursor pointer for buttons */
-  button:not(:disabled),
-  [role='button']:not(:disabled) {
-    cursor: pointer;
-  }
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100svh;
+  width: 100%;
+}
 
-  /* Prevent focus zoom on mobile devices */
-  @media screen and (max-width: 767px) {
-    input,
-    select,
-    textarea {
-      font-size: 16px !important;
-    }
+body:has(div[data-variant='inset']) {
+  background-color: var(--sidebar);
+}
+
+/* Override Radix scroll locking for sticky headers */
+body[data-scroll-locked] {
+  overflow: unset !important;
+}
+
+/* Cursor pointer for buttons */
+button:not(:disabled),
+[role='button']:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Prevent focus zoom on mobile devices */
+@media screen and (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
 
@@ -54,7 +63,25 @@
 }
 
 @utility faded-bottom {
-  @apply after:pointer-events-none after:absolute after:start-0 after:bottom-0 after:hidden after:h-32 after:w-full after:rounded-b-2xl after:bg-[linear-gradient(180deg,_transparent_10%,_var(--background)_70%)] md:after:block;
+  position: relative;
+}
+
+@utility faded-bottom::after {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 8rem;
+  width: 100%;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, transparent 10%, var(--background) 70%);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  @utility faded-bottom::after {
+    display: block;
+  }
 }
 
 /* styles.css */
